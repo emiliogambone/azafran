@@ -1,11 +1,970 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const title = "Oro Rosso — Zafferano del Khorasan";
+const description = "Importatori di zafferano di eccellenza dalla regione del Khorasan, Iran. Filamenti puri, origine certificata, consegna in Italia.";
 ---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Tenor+Sans&display=swap" rel="stylesheet" />
 
-<Layout>
-	<Welcome />
-</Layout>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --ink:        #0a0c14;
+      --deep:       #0d1020;
+      --surface:    #111528;
+      --surface2:   #161c32;
+      --surface3:   #1c2340;
+      --lapis:      #1f3a8f;
+      --lapis-lt:   #2d4fad;
+      --lapis-glow: rgba(31,58,143,.45);
+      --terra:      #b84a1e;
+      --terra-lt:   #d4602e;
+      --saffron:    #d4812a;
+      --saffron-lt: #e8a040;
+      --gold:       #c9a84c;
+      --gold-lt:    #e2c97e;
+      --gold-pale:  #f0e0a8;
+      --teal:       #0d6b6b;
+      --teal-lt:    #1a9090;
+      --cream:      #f5edd8;
+      --warm-mid:   #9a8c72;
+      --border:     rgba(201,168,76,.2);
+      --border-lt:  rgba(201,168,76,.08);
+      --border-lapis: rgba(45,79,173,.35);
+      --font-display: 'Playfair Display', serif;
+      --font-serif:   'Lora', serif;
+      --font-body:    'Tenor Sans', sans-serif;
+    }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.045'/%3E%3C/svg%3E");
+    }
+
+    /* ── Persian tile patterns ── */
+    .persian-tile {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke-width='.5'%3E%3Cpolygon points='60,5 76.1,9.5 88.9,19.6 96.4,33.5 96.4,48.5 88.9,62.4 76.1,72.5 60,77 43.9,72.5 31.1,62.4 23.6,48.5 23.6,33.5 31.1,19.6 43.9,9.5' stroke='%23c9a84c' opacity='.18'/%3E%3Cpolygon points='60,22 73,29.5 73,44.5 60,52 47,44.5 47,29.5' stroke='%23c9a84c' opacity='.22'/%3E%3Cpolygon points='60,28 63,35 70,35 65,40 67,47 60,43 53,47 55,40 50,35 57,35' stroke='%23c9a84c' fill='none' opacity='.28'/%3E%3Ccircle cx='60' cy='37' r='4' stroke='%23c9a84c' opacity='.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+    .persian-tile-teal {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke-width='.5'%3E%3Cpolygon points='60,5 76.1,9.5 88.9,19.6 96.4,33.5 96.4,48.5 88.9,62.4 76.1,72.5 60,77 43.9,72.5 31.1,62.4 23.6,48.5 23.6,33.5 31.1,19.6 43.9,9.5' stroke='%231a9090' opacity='.2'/%3E%3Cpolygon points='60,22 73,29.5 73,44.5 60,52 47,44.5 47,29.5' stroke='%231a9090' opacity='.25'/%3E%3Cpolygon points='60,28 63,35 70,35 65,40 67,47 60,43 53,47 55,40 50,35 57,35' stroke='%231a9090' fill='none' opacity='.3'/%3E%3Ccircle cx='60' cy='37' r='4' stroke='%231a9090' opacity='.22'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+    .persian-tile-lapis {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cg fill='none' stroke-width='.6'%3E%3Cpolygon points='50,4 63.4,7.9 74,17.5 78,30.5 74,43.5 63.4,53.1 50,57 36.6,53.1 26,43.5 22,30.5 26,17.5 36.6,7.9' stroke='%232d4fad' opacity='.3'/%3E%3Cpolygon points='50,18 60,24.5 60,37.5 50,44 40,37.5 40,24.5' stroke='%232d4fad' opacity='.35'/%3E%3Cpolygon points='50,24 53,30 59,30 55,34.5 57,41 50,37 43,41 45,34.5 41,30 47,30' stroke='%232d4fad' fill='rgba(45,79,173,.06)' opacity='.4'/%3E%3Cpolygon points='0,25 8,30 0,35 -8,30' stroke='%232d4fad' opacity='.2'/%3E%3Cpolygon points='100,25 108,30 100,35 92,30' stroke='%232d4fad' opacity='.2'/%3E%3Cpolygon points='50,0 58,5 50,10 42,5' stroke='%232d4fad' opacity='.2'/%3E%3Cpolygon points='50,90 58,95 50,100 42,95' stroke='%232d4fad' opacity='.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100px 100px;
+    }
+
+    .label { font-family: var(--font-body); font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--saffron); }
+    .serif { font-family: var(--font-serif); }
+
+    .divider { display: flex; align-items: center; gap: 1.4rem; justify-content: center; }
+    .divider::before, .divider::after { content: ''; display: block; height: 1px; width: 60px; background: linear-gradient(to right, transparent, var(--gold)); opacity: .4; }
+    .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+
+    .filament { position: absolute; width: 1px; background: linear-gradient(to bottom, transparent, var(--saffron), transparent); opacity: 0; animation: filamentFall linear infinite; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; transition: padding .4s, background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+    nav.scrolled { padding: 1rem 4rem; background: rgba(10,12,20,.94); backdrop-filter: blur(20px); border-color: var(--border-lapis); }
+    .nav-logo { text-decoration: none; }
+    .nav-logo-main { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; color: var(--gold-lt); letter-spacing: .1em; line-height: 1; display: block; }
+    .nav-logo-sub { font-size: .54rem; letter-spacing: .38em; text-transform: uppercase; color: rgba(245,237,216,.35); margin-top: .18rem; display: block; }
+    .nav-links { display: flex; list-style: none; gap: 2.8rem; }
+    .nav-links a { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: rgba(245,237,216,.45); transition: color .3s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--teal-lt); transition: width .3s; }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--saffron-lt); border: 1px solid rgba(212,129,42,.35); padding: .6rem 1.6rem; transition: all .3s; position: relative; overflow: hidden; }
+    .nav-cta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--saffron), var(--gold)); opacity: 0; transition: opacity .3s; }
+    .nav-cta:hover { color: var(--ink); border-color: var(--saffron); }
+    .nav-cta:hover::before { opacity: 1; }
+    .nav-cta span { position: relative; z-index: 1; }
+
+    /* HERO */
+    .hero { min-height: 100vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+    .hero-backdrop { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 55% 65% at 72% 38%, rgba(184,74,30,.4) 0%, transparent 65%), radial-gradient(ellipse 40% 55% at 15% 75%, rgba(31,58,143,.55) 0%, transparent 65%), linear-gradient(160deg, #0d1a3a 0%, #0a0c14 50%, #160a08 100%); }
+    .hero-backdrop .persian-tile-lapis { opacity: .9; }
+    .hero-vignette { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 70% 80% at 30% 50%, transparent 30%, rgba(10,12,20,.65) 100%); }
+    .threads { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+    .hero-content { position: relative; z-index: 3; max-width: 1300px; margin: 0 auto; padding: 0 4rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-items: center; width: 100%; }
+    .hero-left { padding-top: 4rem; }
+    .hero-eyebrow { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; animation: fadeUp .9s ease both; }
+    .eyebrow-gem { width: 8px; height: 8px; background: var(--saffron); transform: rotate(45deg); flex-shrink: 0; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 5.6rem); font-weight: 400; line-height: 1.03; color: var(--cream); margin-bottom: 1.2rem; animation: fadeUp .9s .08s ease both; }
+    .hero-title .t-saffron { display: block; font-style: italic; background: linear-gradient(105deg, var(--saffron) 0%, var(--gold-lt) 45%, var(--gold-pale) 80%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmerText 5s 1.6s ease-in-out infinite; }
+    .hero-title .t-sub { display: block; font-weight: 400; font-size: clamp(1.6rem, 2.8vw, 2.8rem); color: rgba(245,237,216,.65); }
+    .hero-subtitle { font-family: var(--font-serif); font-size: 1.08rem; font-style: italic; color: rgba(245,237,216,.55); max-width: 420px; line-height: 1.9; margin-bottom: 3rem; animation: fadeUp .9s .18s ease both; }
+    .hero-actions { display: flex; align-items: center; gap: 1.6rem; animation: fadeUp .9s .28s ease both; }
+    .btn-primary { background: linear-gradient(135deg, var(--terra), var(--saffron)); color: #fff; text-decoration: none; padding: 1rem 2.4rem; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; transition: transform .3s; position: relative; overflow: hidden; }
+    .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--saffron), var(--gold)); opacity: 0; transition: opacity .3s; }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-ghost { color: rgba(245,237,216,.55); text-decoration: none; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; gap: .6rem; transition: color .3s; }
+    .btn-ghost::after { content: '→'; transition: transform .3s; }
+    .btn-ghost:hover { color: var(--teal-lt); }
+    .btn-ghost:hover::after { transform: translateX(5px); }
+
+    /* Hero right */
+    .hero-right { position: relative; height: 590px; animation: fadeIn 1.1s .35s ease both; }
+    .hero-arch-panel { position: absolute; inset: 0; border: 1px solid rgba(45,79,173,.4); overflow: hidden; }
+    .hap-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #0d1a3a 0%, #0a0f22 60%, #16080a 100%); }
+    .hap-bg .persian-tile-lapis { opacity: 1; }
+    .persian-arch { position: absolute; top: 8%; left: 50%; transform: translateX(-50%); width: 200px; height: 280px; }
+    .arch-outer { position: absolute; inset: 0; border: 1px solid rgba(201,168,76,.35); border-radius: 100px 100px 0 0; border-bottom: none; }
+    .arch-mid { position: absolute; inset: 12px 12px 0; border: 1px solid rgba(201,168,76,.2); border-radius: 88px 88px 0 0; border-bottom: none; }
+    .arch-inner { position: absolute; inset: 24px 24px 0; border: 1px solid rgba(201,168,76,.12); border-radius: 76px 76px 0 0; border-bottom: none; }
+    .arch-star { position: absolute; top: 38%; left: 50%; transform: translate(-50%,-50%); width: 52px; height: 52px; }
+    .arch-calligraphy { position: absolute; bottom: 12%; left: 0; right: 0; text-align: center; }
+    .arch-persian { font-family: var(--font-display); font-size: 2.2rem; font-style: italic; color: rgba(201,168,76,.3); display: block; letter-spacing: .05em; }
+    .arch-label { font-size: .55rem; letter-spacing: .32em; text-transform: uppercase; color: rgba(245,237,216,.2); margin-top: .4rem; display: block; }
+    .c { position: absolute; width: 22px; height: 22px; border: 1px solid rgba(201,168,76,.3); }
+    .c-tl { top:10px; left:10px; border-right:none; border-bottom:none; }
+    .c-tr { top:10px; right:10px; border-left:none; border-bottom:none; }
+    .c-bl { bottom:10px; left:10px; border-right:none; border-top:none; }
+    .c-br { bottom:10px; right:10px; border-left:none; border-top:none; }
+    .h-stat { position: absolute; background: rgba(10,12,20,.9); border: 1px solid rgba(45,79,173,.4); backdrop-filter: blur(10px); padding: 1rem 1.5rem; z-index: 10; }
+    .h-stat-1 { top: 3rem; left: -3rem; }
+    .h-stat-2 { bottom: 3.5rem; right: -2.5rem; }
+    .h-stat-n { font-family: var(--font-display); font-size: 1.7rem; color: var(--gold-lt); display: block; line-height: 1; }
+    .h-stat-l { font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; color: var(--warm-mid); margin-top: .25rem; display: block; }
+    .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .scroll-hint span { font-size: .56rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(245,237,216,.25); }
+    .scroll-line { width: 1px; height: 46px; background: linear-gradient(to bottom, var(--teal-lt), transparent); animation: scrollPulse 2.2s ease-in-out infinite; }
+
+    /* HERITAGE */
+    .heritage { position: relative; overflow: hidden; background: linear-gradient(90deg, #5a1a08 0%, #8b2e10 35%, #7a2208 65%, #4a1206 100%); padding: 3.2rem 4rem; display: flex; align-items: center; justify-content: center; gap: 3rem; border-top: 1px solid rgba(212,96,46,.2); border-bottom: 1px solid rgba(212,96,46,.2); }
+    .heritage .persian-tile-teal { opacity: .25; }
+    .heritage::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.1) 50%, rgba(0,0,0,.5) 100%); }
+    .heritage-item { display: flex; flex-direction: column; align-items: center; gap: .4rem; position: relative; z-index: 1; }
+    .heritage-num { font-family: var(--font-display); font-size: 2.3rem; font-style: italic; color: var(--gold-lt); line-height: 1; }
+    .heritage-text { font-size: .58rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245,237,216,.6); }
+    .heritage-sep { width: 1px; height: 36px; background: rgba(245,237,216,.18); flex-shrink: 0; }
+
+    /* STORY */
+    .story-wrap { background: radial-gradient(ellipse 60% 70% at 0% 50%, rgba(31,58,143,.2) 0%, transparent 60%), var(--deep); position: relative; overflow: hidden; }
+    .story-wrap .persian-tile { opacity: .45; }
+    .story { max-width: 1280px; margin: 0 auto; padding: 9rem 4rem; display: grid; grid-template-columns: 1fr 1.05fr; gap: 7rem; align-items: center; position: relative; z-index: 1; }
+    .story-visual { position: relative; height: 540px; }
+    .sv-main { position: absolute; inset: 0 2.5rem 2.5rem 0; background: linear-gradient(145deg, #0e1c42 0%, #0a1025 60%, #1a0b08 100%); border: 1px solid var(--border-lapis); overflow: hidden; }
+    .sv-main .persian-tile-lapis { opacity: .7; }
+    .sv-arch { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); width: 150px; height: 200px; }
+    .sv-arch-outer { position: absolute; inset: 0; border: 1px solid rgba(45,79,173,.5); border-radius: 75px 75px 0 0; border-bottom: none; }
+    .sv-arch-inner { position: absolute; inset: 14px 14px 0; border: 1px solid rgba(45,79,173,.3); border-radius: 61px 61px 0 0; border-bottom: none; }
+    .sv-arch-center { position: absolute; top: 35%; left: 50%; transform: translate(-50%,-50%); }
+    .sv-teal-band { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--teal-lt), transparent); opacity: .6; }
+    .sv-accent { position: absolute; bottom: 0; right: 0; width: 58%; height: 52%; background: linear-gradient(135deg, #0b1a20 0%, #061414 100%); border: 1px solid rgba(26,144,144,.2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .sv-accent .persian-tile-teal { opacity: .5; }
+    .sv-accent-text { font-family: var(--font-display); font-size: 4.5rem; font-style: italic; font-weight: 700; color: rgba(26,144,144,.15); position: relative; z-index: 1; }
+    .story-label { margin-bottom: 1.2rem; }
+    .story-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 400; line-height: 1.15; color: var(--cream); margin-bottom: 1.8rem; }
+    .story-title em { font-style: italic; color: var(--gold-lt); }
+    .story-body { font-family: var(--font-serif); font-size: .97rem; color: rgba(245,237,216,.58); line-height: 2; margin-bottom: 1.3rem; }
+    .story-pull { border-left: 2px solid var(--teal-lt); padding-left: 1.6rem; margin: 2.2rem 0; font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: rgba(245,237,216,.75); line-height: 1.65; }
+
+    /* PRODUCTS */
+    .products { position: relative; overflow: hidden; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(13,107,107,.18) 0%, transparent 60%), var(--ink); padding: 8rem 4rem; border-top: 1px solid rgba(26,144,144,.15); border-bottom: 1px solid rgba(26,144,144,.15); }
+    .products .persian-tile-teal { opacity: .3; }
+    .products-header { text-align: center; margin-bottom: 5rem; position: relative; z-index: 1; }
+    .products-title { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; color: var(--cream); margin: 1rem 0 .8rem; }
+    .products-sub { font-family: var(--font-serif); font-style: italic; font-size: .98rem; color: rgba(245,237,216,.45); }
+    .products-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(26,144,144,.12); position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+    .product-card { background: var(--surface); padding: 2.8rem 2.2rem; position: relative; overflow: hidden; transition: background .4s, transform .45s cubic-bezier(.16,1,.3,1); }
+    .product-card .persian-tile { opacity: 0; transition: opacity .4s; }
+    .product-card:hover { background: var(--surface2); transform: translateY(-5px); }
+    .product-card:hover .persian-tile { opacity: .4; }
+    .card-accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+    .card-accent-bar.terra { background: linear-gradient(90deg, transparent, var(--terra), transparent); }
+    .card-accent-bar.saffron { background: linear-gradient(90deg, transparent, var(--saffron), transparent); }
+    .card-accent-bar.teal { background: linear-gradient(90deg, transparent, var(--teal-lt), transparent); }
+    .product-tier { font-size: .58rem; letter-spacing: .28em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1.4rem; }
+    .product-icon { width: 46px; height: 46px; margin-bottom: 1.5rem; }
+    .product-icon svg { width: 100%; height: 100%; }
+    .product-name { font-family: var(--font-display); font-size: 1.38rem; color: var(--cream); margin-bottom: .5rem; font-weight: 400; }
+    .product-origin { font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; color: var(--warm-mid); margin-bottom: 1.2rem; }
+    .product-desc { font-family: var(--font-serif); font-size: .9rem; color: rgba(245,237,216,.55); line-height: 1.85; margin-bottom: 1.8rem; }
+    .product-specs { border-top: 1px solid rgba(26,144,144,.15); padding-top: 1.4rem; display: flex; flex-direction: column; gap: .55rem; }
+    .spec { display: flex; justify-content: space-between; align-items: center; }
+    .spec-k { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--warm-mid); }
+    .spec-v { font-family: var(--font-serif); font-size: .85rem; color: var(--teal-lt); }
+
+    /* QUALITY */
+    .quality-wrap { background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(31,58,143,.25) 0%, transparent 70%), linear-gradient(180deg, var(--ink) 0%, #0a0e1e 100%); position: relative; overflow: hidden; }
+    .quality-wrap .persian-tile-lapis { opacity: .5; }
+    .quality { max-width: 1280px; margin: 0 auto; padding: 9rem 4rem; position: relative; z-index: 1; }
+    .quality-header { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: end; margin-bottom: 5rem; }
+    .quality-title { font-family: var(--font-display); font-size: clamp(2rem, 3.2vw, 2.9rem); font-weight: 400; color: var(--cream); line-height: 1.15; }
+    .quality-title em { font-style: italic; color: var(--teal-lt); }
+    .quality-intro { font-family: var(--font-serif); font-size: .97rem; color: rgba(245,237,216,.55); line-height: 2; }
+    .quality-steps { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--border-lapis); background: rgba(31,58,143,.06); }
+    .q-step { padding: 2.8rem 2rem; border-right: 1px solid var(--border-lapis); position: relative; transition: background .3s; }
+    .q-step:last-child { border-right: none; }
+    .q-step:hover { background: rgba(31,58,143,.1); }
+    .q-num { font-family: var(--font-display); font-size: 3.2rem; font-style: italic; font-weight: 700; color: rgba(45,79,173,.18); line-height: 1; margin-bottom: 1.2rem; }
+    .q-title { font-family: var(--font-serif); font-size: 1.02rem; color: var(--cream); margin-bottom: .65rem; }
+    .q-desc { font-size: .82rem; color: rgba(245,237,216,.5); line-height: 1.8; }
+    .q-line { position: absolute; bottom: 0; left: 2rem; width: 0; height: 2px; background: linear-gradient(90deg, var(--teal-lt), var(--lapis-lt)); transition: width .5s ease; }
+    .q-step:hover .q-line { width: calc(100% - 4rem); }
+
+    /* TESTIMONIAL */
+    .testimonial { position: relative; overflow: hidden; background: linear-gradient(135deg, #1a0c06 0%, #0e0804 50%, #0a0f1e 100%); padding: 7rem 4rem; text-align: center; border-top: 1px solid rgba(184,74,30,.15); border-bottom: 1px solid rgba(184,74,30,.15); }
+    .testimonial .persian-tile { opacity: .3; }
+    .test-deco { position: absolute; top: -2rem; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-size: 20rem; line-height: 1; font-weight: 700; color: rgba(184,74,30,.06); pointer-events: none; user-select: none; }
+    .test-text { font-family: var(--font-display); font-size: clamp(1.4rem, 2.3vw, 1.95rem); font-style: italic; color: var(--cream); max-width: 800px; margin: 2rem auto 2.5rem; line-height: 1.65; position: relative; }
+    .test-author { font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--saffron); }
+    .test-role { font-family: var(--font-serif); font-style: italic; font-size: .82rem; color: var(--warm-mid); margin-top: .3rem; }
+
+    /* CONTACT */
+    .contact-wrap { background: radial-gradient(ellipse 60% 50% at 100% 50%, rgba(31,58,143,.18) 0%, transparent 55%), var(--deep); position: relative; overflow: hidden; }
+    .contact-wrap .persian-tile-lapis { opacity: .4; }
+    .contact { max-width: 1280px; margin: 0 auto; padding: 9rem 4rem; display: grid; grid-template-columns: 1fr 1.05fr; gap: 7rem; align-items: start; position: relative; z-index: 1; }
+    .contact-title { font-family: var(--font-display); font-size: clamp(2rem, 3.2vw, 2.9rem); font-weight: 400; color: var(--cream); line-height: 1.15; margin: 1rem 0 1.5rem; }
+    .contact-title em { font-style: italic; color: var(--saffron-lt); }
+    .contact-body { font-family: var(--font-serif); font-size: .97rem; color: rgba(245,237,216,.55); line-height: 2; margin-bottom: 2.8rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+    .info-row { display: flex; align-items: center; gap: 1rem; font-size: .88rem; color: rgba(245,237,216,.6); }
+    .info-icon { width: 2rem; height: 2rem; flex-shrink: 0; border: 1px solid rgba(45,79,173,.35); display: flex; align-items: center; justify-content: center; color: var(--teal-lt); font-size: .75rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.3rem; }
+    .field { display: flex; flex-direction: column; gap: .45rem; }
+    .field label { font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(245,237,216,.3); }
+    .field input, .field textarea, .field select { background: rgba(255,255,255,.04); border: 1px solid rgba(45,79,173,.2); color: var(--cream); padding: .9rem 1.1rem; font-family: var(--font-body); font-size: .88rem; outline: none; resize: none; transition: border-color .3s, background .3s; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: rgba(26,144,144,.5); background: rgba(255,255,255,.06); }
+    .field select option { background: var(--surface2); }
+    .field textarea { height: 128px; }
+    .field-error { font-size: .65rem; color: var(--terra-lt); display: none; }
+    .field.invalid .field-error { display: block; }
+    .field.invalid input, .field.invalid textarea { border-color: var(--terra-lt); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+    .btn-submit { background: transparent; border: 1px solid rgba(26,144,144,.45); color: var(--teal-lt); padding: 1rem 2.4rem; font-family: var(--font-body); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; cursor: pointer; align-self: flex-start; display: flex; align-items: center; gap: .8rem; min-width: 180px; justify-content: center; transition: background .35s, color .35s, border-color .35s; position: relative; }
+    .btn-submit:hover:not(:disabled) { background: var(--teal); border-color: var(--teal-lt); color: #fff; }
+    .btn-submit:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-spinner { width: 13px; height: 13px; border: 1.5px solid rgba(26,144,144,.25); border-top-color: var(--teal-lt); border-radius: 50%; display: none; animation: spin .7s linear infinite; }
+    .btn-submit.loading .btn-label { opacity: 0; }
+    .btn-submit.loading .btn-spinner { display: block; position: absolute; }
+    .form-success, .form-error-msg { display: none; align-items: flex-start; gap: 1rem; padding: 1.2rem 1.4rem; border: 1px solid; animation: fadeUp .5s ease both; }
+    .form-success { border-color: rgba(26,144,144,.35); background: rgba(26,144,144,.06); }
+    .form-error-msg { border-color: rgba(184,74,30,.4); background: rgba(184,74,30,.07); color: #e57060; }
+    .form-success strong { color: var(--teal-lt); display: block; font-weight: 500; margin-bottom: .2rem; }
+    .form-success p, .form-error-msg p { font-size: .8rem; opacity: .8; }
+    .form-success.visible, .form-error-msg.visible { display: flex; }
+
+    /* FOOTER */
+    footer { background: #060810; border-top: 1px solid var(--border-lapis); padding: 3.5rem 4rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; position: relative; overflow: hidden; }
+    footer .persian-tile-lapis { opacity: .15; }
+    .footer-logo-main { font-family: var(--font-display); font-size: 1rem; font-weight: 500; color: rgba(245,237,216,.5); letter-spacing: .1em; display: block; }
+    .footer-logo-sub { font-size: .54rem; letter-spacing: .32em; text-transform: uppercase; color: rgba(245,237,216,.22); margin-top: .18rem; display: block; }
+    .footer-center { text-align: center; }
+    .footer-persian { font-family: var(--font-display); font-style: italic; font-size: .9rem; color: rgba(201,168,76,.25); display: block; }
+    .footer-persian-sub { font-size: .52rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,216,.15); margin-top: .25rem; display: block; }
+    .footer-right { text-align: right; }
+    .footer-links { display: flex; gap: 2rem; list-style: none; justify-content: flex-end; margin-bottom: .5rem; }
+    .footer-links a { font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(245,237,216,.28); text-decoration: none; transition: color .25s; }
+    .footer-links a:hover { color: var(--teal-lt); }
+    .footer-copy { font-size: .6rem; color: rgba(245,237,216,.18); }
+
+    /* ══════════════════════════════════════
+       ARCHITETTURA PERSIANA
+    ══════════════════════════════════════ */
+    .arch-section {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, #060810 0%, #0a0d1c 40%, #0d0a08 100%);
+      padding: 7rem 0 0;
+      border-bottom: 1px solid rgba(201,168,76,.1);
+    }
+
+    /* Intestazione */
+    .arch-header {
+      text-align: center; padding: 0 4rem 5rem; position: relative; z-index: 2;
+    }
+    .arch-title {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 400; color: var(--cream); margin: 1rem 0 .8rem; line-height: 1.2;
+    }
+    .arch-title em { font-style: italic; color: var(--gold-lt); }
+    .arch-intro {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: .98rem; color: rgba(245,237,216,.5); max-width: 560px; margin: 0 auto;
+    }
+
+    /* Fila di archi — orizzonte architettonico */
+    .arch-row {
+      position: relative; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: 0; width: 100%;
+      height: 420px;
+    }
+
+    /* Singolo arco */
+    .iwan {
+      position: relative; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      overflow: hidden; cursor: default;
+      transition: flex .5s cubic-bezier(.16,1,.3,1);
+    }
+    .iwan:hover { flex: 1.35; }
+
+    /* SVG arco persiano a tutto altezza */
+    .iwan-svg {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      width: 100%; height: 100%;
+    }
+
+    /* Testo dentro l'arco */
+    .iwan-content {
+      position: relative; z-index: 3;
+      text-align: center; padding: 0 1.5rem 3rem;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity .4s .1s, transform .4s .1s;
+    }
+    .iwan:hover .iwan-content { opacity: 1; transform: translateY(0); }
+
+    .iwan-city {
+      font-family: var(--font-display); font-size: 1.15rem; font-style: italic;
+      color: var(--gold-lt); display: block; margin-bottom: .3rem;
+    }
+    .iwan-city-fa {
+      font-size: .7rem; letter-spacing: .18em; color: rgba(201,168,76,.5);
+      display: block; margin-bottom: .8rem;
+    }
+    .iwan-desc {
+      font-size: .75rem; color: rgba(245,237,216,.5); line-height: 1.7;
+      font-family: var(--font-serif); font-style: italic;
+    }
+
+    /* Etichetta visibile sempre in fondo all'arco */
+    .iwan-label {
+      position: absolute; bottom: 1.4rem; left: 0; right: 0;
+      text-align: center; z-index: 4;
+      transition: opacity .3s;
+    }
+    .iwan:hover .iwan-label { opacity: 0; }
+    .iwan-label span {
+      font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
+      color: rgba(245,237,216,.35);
+    }
+
+    /* ── Muqarnas — stalattiti geometriche SVG in testa alla sezione ── */
+    .muqarnas-row {
+      width: 100%; overflow: hidden;
+      position: relative; z-index: 3;
+      height: 80px; margin-bottom: -1px;
+    }
+    .muqarnas-row svg { width: 100%; height: 100%; display: block; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes scrollPulse { 0%,100% { opacity:.9; transform:scaleY(1); } 50% { opacity:.2; transform:scaleY(.5); } }
+    @keyframes shimmerText { 0%,100% { background-position:0% center; } 50% { background-position:100% center; } }
+    @keyframes filamentFall { 0% { transform:translateY(-100px); opacity:0; } 8% { opacity:.9; } 92% { opacity:.5; } 100% { transform:translateY(105vh); opacity:0; } }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes rotateStar { to { transform:rotate(360deg); } }
+    @keyframes pulseGlow { 0%,100% { opacity:.5; } 50% { opacity:1; } }
+
+    .reveal { opacity:0; transform:translateY(34px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal.visible { opacity:1; transform:none; }
+    .reveal-left { opacity:0; transform:translateX(-30px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal-left.visible { opacity:1; transform:none; }
+    .reveal-right { opacity:0; transform:translateX(30px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal-right.visible { opacity:1; transform:none; }
+    .reveal-scale { opacity:0; transform:scale(.93); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .reveal-scale.visible { opacity:1; transform:scale(1); }
+
+    .spin-slow { animation: rotateStar 16s linear infinite; }
+    .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+    @media (max-width:1024px) {
+      nav { padding:1.2rem 2rem; } nav .nav-links { display:none; }
+      .hero-content { grid-template-columns:1fr; padding:0 2rem; }
+      .hero-right { display:none; } .hero-left { padding:8rem 0 5rem; }
+      .story { grid-template-columns:1fr; gap:4rem; padding:6rem 2rem; } .story-visual { height:300px; }
+      .products { padding:6rem 2rem; } .products-grid { grid-template-columns:1fr; max-width:480px; }
+      .quality { padding:6rem 2rem; } .quality-header { grid-template-columns:1fr; gap:2rem; }
+      .quality-steps { grid-template-columns:1fr 1fr; }
+      .contact { grid-template-columns:1fr; gap:4rem; padding:6rem 2rem; }
+      footer { grid-template-columns:1fr; text-align:center; padding:2.5rem 2rem; }
+      .footer-links { justify-content:center; } .footer-right { text-align:center; }
+      .heritage { flex-wrap:wrap; gap:2rem; padding:2.5rem 2rem; }
+    }
+    @media (max-width:640px) {
+      .hero-left { padding:7rem 0 4rem; }
+      .form-row { grid-template-columns:1fr; }
+      .quality-steps { grid-template-columns:1fr; }
+      .heritage-sep { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-main">Oro Rosso</span>
+      <span class="nav-logo-sub">Zafferano del Khorasan</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#storia">La storia</a></li>
+      <li><a href="#prodotti">Prodotti</a></li>
+      <li><a href="#qualita">Qualità</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <a href="#contatti" class="nav-cta"><span>Richiedi campione</span></a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-backdrop"><div class="persian-tile-lapis"></div></div>
+    <div class="hero-vignette"></div>
+    <div class="threads" id="threads"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="eyebrow-gem"></div>
+          <span class="label">Khorasan · Iran · dal 2008</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="t-saffron">L'oro dei campi</span>
+          <span class="t-sub">persiani</span>
+        </h1>
+        <p class="hero-subtitle">Zafferano di prima qualità, raccolto a mano all'alba nei campi del Khorasan. Origine certificata, purezza assoluta.</p>
+        <div class="hero-actions">
+          <a href="#prodotti" class="btn-primary"><span>Scopri i prodotti</span></a>
+          <a href="#storia" class="btn-ghost">La nostra storia</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-arch-panel">
+          <div class="hap-bg"><div class="persian-tile-lapis"></div></div>
+          <div class="c c-tl"></div><div class="c c-tr"></div><div class="c c-bl"></div><div class="c c-br"></div>
+          <div class="persian-arch">
+            <div class="arch-outer"></div>
+            <div class="arch-mid"></div>
+            <div class="arch-inner"></div>
+            <div class="arch-star">
+              <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" class="spin-slow" style="width:52px;height:52px;">
+                <polygon points="26,4 29.5,18 42,10 34.5,22 48,26 34.5,30 42,42 29.5,34 26,48 22.5,34 10,42 17.5,30 4,26 17.5,22 10,10 22.5,18" stroke="#c9a84c" stroke-width=".8" fill="rgba(201,168,76,.05)" opacity=".6"/>
+                <polygon points="26,10 28.5,20 38,14 32,23 42,26 32,29 38,38 28.5,32 26,42 23.5,32 14,38 20,29 10,26 20,23 14,14 23.5,20" stroke="#c9a84c" stroke-width=".5" fill="none" opacity=".35"/>
+                <circle cx="26" cy="26" r="4" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.1)" opacity=".5" class="pulse-glow"/>
+              </svg>
+            </div>
+          </div>
+          <div class="arch-calligraphy">
+            <span class="arch-persian">خراسان</span>
+            <span class="arch-label">Terra dove sorge il sole</span>
+          </div>
+        </div>
+        <div class="h-stat h-stat-1"><span class="h-stat-n">ISO 3632</span><span class="h-stat-l">Categoria I · Cert.</span></div>
+        <div class="h-stat h-stat-2"><span class="h-stat-n">100%</span><span class="h-stat-l">Filamenti puri</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Scopri</span><div class="scroll-line"></div></div>
+  </section>
+
+  <div class="heritage">
+    <div class="persian-tile-teal"></div>
+    <div class="heritage-item"><span class="heritage-num">3 000+</span><span class="heritage-text">anni di storia</span></div>
+    <div class="heritage-sep"></div>
+    <div class="heritage-item"><span class="heritage-num">Grado I</span><span class="heritage-text">ISO 3632 certificato</span></div>
+    <div class="heritage-sep"></div>
+    <div class="heritage-item"><span class="heritage-num">100%</span><span class="heritage-text">raccolta manuale</span></div>
+    <div class="heritage-sep"></div>
+    <div class="heritage-item"><span class="heritage-num">48 h</span><span class="heritage-text">dalla raccolta all'essiccazione</span></div>
+    <div class="heritage-sep"></div>
+    <div class="heritage-item"><span class="heritage-num">Italia</span><span class="heritage-text">consegna 24–48 ore</span></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ARCHITETTURA PERSIANA
+  ══════════════════════════════════════ -->
+  <section class="arch-section">
+    <div class="persian-tile-lapis" style="opacity:.25;"></div>
+
+    <div class="arch-header reveal">
+      <span class="label">Radici millenarie</span>
+      <h2 class="arch-title">Dalla stessa terra che<br><em>ha edificato Isfahan</em></h2>
+      <p class="arch-intro">
+        Lo zafferano del Khorasan cresce nell'Iran che ha dato al mondo
+        l'arco iwān, le cupole a muqarnas, le maioliche di Shiraz.
+        Ogni filo porta con sé quella storia.
+      </p>
+    </div>
+
+    <!-- Muqarnas (stalattiti geometriche) come cornicione superiore -->
+    <div class="muqarnas-row reveal">
+      <svg viewBox="0 0 1200 80" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Motivo muqarnas ripetuto: nicchie a stalattite -->
+        <defs>
+          <pattern id="mq" x="0" y="0" width="120" height="80" patternUnits="userSpaceOnUse">
+            <!-- stalattite centrale grande -->
+            <path d="M60,0 L60,20 Q60,35 50,40 L40,50 Q30,58 30,68 L30,80 L90,80 L90,68 Q90,58 80,50 L70,40 Q60,35 60,20 Z" fill="rgba(45,79,173,.12)" stroke="#2d4fad" stroke-width=".6" opacity=".5"/>
+            <!-- nicchia sinistra -->
+            <path d="M0,15 L0,80 L30,80 L30,68 Q30,55 20,48 L10,40 Q0,33 0,15 Z" fill="rgba(45,79,173,.08)" stroke="#2d4fad" stroke-width=".5" opacity=".4"/>
+            <!-- nicchia destra -->
+            <path d="M120,15 L120,80 L90,80 L90,68 Q90,55 100,48 L110,40 Q120,33 120,15 Z" fill="rgba(45,79,173,.08)" stroke="#2d4fad" stroke-width=".5" opacity=".4"/>
+            <!-- micro-nicchie -->
+            <path d="M15,40 Q15,52 22,56 L30,60" stroke="#c9a84c" stroke-width=".4" opacity=".3" fill="none"/>
+            <path d="M105,40 Q105,52 98,56 L90,60" stroke="#c9a84c" stroke-width=".4" opacity=".3" fill="none"/>
+            <!-- linea base oro -->
+            <line x1="0" y1="79" x2="120" y2="79" stroke="#c9a84c" stroke-width=".5" opacity=".25"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="80" fill="url(#mq)"/>
+        <!-- linea superiore -->
+        <line x1="0" y1="1" x2="1200" y2="1" stroke="rgba(201,168,76,.15)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Fila di tre archi iwān SVG -->
+    <div class="arch-row">
+
+      <!-- ARCO 1 — Isfahan / Masjed-e Shah -->
+      <div class="iwan reveal-scale" style="transition-delay:.0s">
+        <svg class="iwan-svg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- sfondo arco -->
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1f3a8f" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#0a0c14" stop-opacity=".8"/>
+            </linearGradient>
+            <clipPath id="clip1">
+              <path d="M30,420 L30,180 Q30,20 150,20 Q270,20 270,180 L270,420 Z"/>
+            </clipPath>
+          </defs>
+          <!-- fill arco -->
+          <path d="M30,420 L30,180 Q30,20 150,20 Q270,20 270,180 L270,420 Z" fill="url(#g1)"/>
+          <!-- bordo esterno arco -->
+          <path d="M30,420 L30,180 Q30,20 150,20 Q270,20 270,180 L270,420" stroke="#2d4fad" stroke-width="1.2" opacity=".6" fill="none"/>
+          <!-- bordo interno -->
+          <path d="M50,420 L50,185 Q50,45 150,45 Q250,45 250,185 L250,420" stroke="#2d4fad" stroke-width=".6" opacity=".3" fill="none"/>
+          <!-- cornice oro -->
+          <path d="M38,420 L38,181 Q38,28 150,28 Q262,28 262,181 L262,420" stroke="#c9a84c" stroke-width=".5" opacity=".25" fill="none"/>
+
+          <!-- Medaglione muqarnas nell'intradosso -->
+          <g clip-path="url(#clip1)" opacity=".5">
+            <!-- muqarnas micro a ventaglio -->
+            <path d="M150,50 L130,80 L110,95 L95,115 L85,140" stroke="#c9a84c" stroke-width=".5" opacity=".4" fill="none"/>
+            <path d="M150,50 L170,80 L190,95 L205,115 L215,140" stroke="#c9a84c" stroke-width=".5" opacity=".4" fill="none"/>
+            <path d="M150,50 L150,140" stroke="#c9a84c" stroke-width=".5" opacity=".3" fill="none"/>
+            <!-- raggera sottile -->
+            <line x1="150" y1="50" x2="100" y2="70" stroke="#c9a84c" stroke-width=".3" opacity=".25"/>
+            <line x1="150" y1="50" x2="200" y2="70" stroke="#c9a84c" stroke-width=".3" opacity=".25"/>
+            <line x1="150" y1="50" x2="80" y2="100" stroke="#c9a84c" stroke-width=".3" opacity=".2"/>
+            <line x1="150" y1="50" x2="220" y2="100" stroke="#c9a84c" stroke-width=".3" opacity=".2"/>
+          </g>
+
+          <!-- stella centrale nell'arco -->
+          <g transform="translate(150,130)">
+            <polygon points="0,-22 5,-8 19,-8 8,0 12,14 0,6 -12,14 -8,0 -19,-8 -5,-8" stroke="#c9a84c" stroke-width=".7" fill="rgba(201,168,76,.07)" opacity=".6"/>
+            <circle cx="0" cy="0" r="5" stroke="#c9a84c" stroke-width=".5" fill="none" opacity=".4"/>
+          </g>
+
+          <!-- decorazione fasce orizzontali kashi -->
+          <g opacity=".3">
+            <rect x="30" y="200" width="240" height="1" fill="#1a9090"/>
+            <rect x="30" y="240" width="240" height="1" fill="#1a9090" opacity=".5"/>
+            <rect x="30" y="280" width="240" height="1" fill="#c9a84c" opacity=".4"/>
+            <rect x="30" y="320" width="240" height="1" fill="#c9a84c" opacity=".3"/>
+            <rect x="30" y="360" width="240" height="1" fill="#1a9090" opacity=".4"/>
+          </g>
+
+          <!-- pilastri laterali con kashi -->
+          <rect x="30" y="180" width="20" height="240" fill="rgba(31,58,143,.15)" stroke="#2d4fad" stroke-width=".5" opacity=".4"/>
+          <rect x="250" y="180" width="20" height="240" fill="rgba(31,58,143,.15)" stroke="#2d4fad" stroke-width=".5" opacity=".4"/>
+
+          <!-- ornamento sommità -->
+          <circle cx="150" cy="22" r="8" stroke="#c9a84c" stroke-width=".8" fill="rgba(201,168,76,.1)" opacity=".5"/>
+          <line x1="142" y1="22" x2="158" y2="22" stroke="#c9a84c" stroke-width=".5" opacity=".3"/>
+          <line x1="150" y1="14" x2="150" y2="30" stroke="#c9a84c" stroke-width=".5" opacity=".3"/>
+        </svg>
+
+        <div class="iwan-content">
+          <span class="iwan-city">Isfahan</span>
+          <span class="iwan-city-fa">اصفهان · Naṣf-e-Jahān</span>
+          <span class="iwan-desc">«Metà del mondo». La cupola della Masjed-e Shah,<br>ricoperta di 18 milioni di maioliche turchesi.</span>
+        </div>
+        <div class="iwan-label"><span>Isfahan</span></div>
+      </div>
+
+      <!-- ARCO 2 — Persepoli (arco centrale, più alto) -->
+      <div class="iwan reveal-scale" style="flex:1.15; transition-delay:.12s">
+        <svg class="iwan-svg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8b2e10" stop-opacity=".4"/>
+              <stop offset="60%" stop-color="#1a0c06" stop-opacity=".6"/>
+              <stop offset="100%" stop-color="#0a0c14" stop-opacity=".9"/>
+            </linearGradient>
+          </defs>
+          <!-- arco a sesto acuto (tipico persiano) -->
+          <path d="M25,420 L25,200 Q25,15 150,15 Q275,15 275,200 L275,420 Z" fill="url(#g2)"/>
+          <path d="M25,420 L25,200 Q25,15 150,15 Q275,15 275,200 L275,420" stroke="#d4812a" stroke-width="1.5" opacity=".55" fill="none"/>
+          <path d="M45,420 L45,205 Q45,40 150,40 Q255,40 255,205 L255,420" stroke="#d4812a" stroke-width=".6" opacity=".3" fill="none"/>
+          <path d="M35,420 L35,202 Q35,26 150,26 Q265,26 265,202 L265,420" stroke="#c9a84c" stroke-width=".5" opacity=".3" fill="none"/>
+
+          <!-- Capitello persepolitano stilizzato -->
+          <g transform="translate(150, 95)" opacity=".6">
+            <!-- toro (doppio toro dei capitelli achemenidi) -->
+            <ellipse cx="0" cy="-40" rx="35" ry="8" stroke="#c9a84c" stroke-width=".8" fill="rgba(201,168,76,.06)"/>
+            <ellipse cx="0" cy="-30" rx="28" ry="6" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.04)"/>
+            <!-- fusto colonna -->
+            <rect x="-6" y="-28" width="12" height="50" fill="rgba(201,168,76,.05)" stroke="#c9a84c" stroke-width=".5"/>
+            <!-- base -->
+            <rect x="-18" y="22" width="36" height="8" fill="rgba(201,168,76,.08)" stroke="#c9a84c" stroke-width=".5"/>
+            <!-- protomi di toro (teste) semplificate -->
+            <path d="M-35,-42 Q-45,-48 -40,-56 Q-35,-62 -28,-58 L-20,-45" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.05)" opacity=".7"/>
+            <path d="M35,-42 Q45,-48 40,-56 Q35,-62 28,-58 L20,-45" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.05)" opacity=".7"/>
+          </g>
+
+          <!-- fregi achemenidi — linee orizzontali decorate -->
+          <g opacity=".35">
+            <rect x="25" y="210" width="250" height="1.5" fill="#d4812a"/>
+            <rect x="25" y="250" width="250" height="1" fill="#c9a84c" opacity=".6"/>
+            <!-- frecce achemenidi stilizzate -->
+            <g stroke="#c9a84c" stroke-width=".4" opacity=".4">
+              <line x1="60" y1="220" x2="60" y2="245"/><line x1="60" y1="220" x2="55" y2="228"/><line x1="60" y1="220" x2="65" y2="228"/>
+              <line x1="90" y1="220" x2="90" y2="245"/><line x1="90" y1="220" x2="85" y2="228"/><line x1="90" y1="220" x2="95" y2="228"/>
+              <line x1="120" y1="220" x2="120" y2="245"/><line x1="120" y1="220" x2="115" y2="228"/><line x1="120" y1="220" x2="125" y2="228"/>
+              <line x1="150" y1="220" x2="150" y2="245"/><line x1="150" y1="220" x2="145" y2="228"/><line x1="150" y1="220" x2="155" y2="228"/>
+              <line x1="180" y1="220" x2="180" y2="245"/><line x1="180" y1="220" x2="175" y2="228"/><line x1="180" y1="220" x2="185" y2="228"/>
+              <line x1="210" y1="220" x2="210" y2="245"/><line x1="210" y1="220" x2="205" y2="228"/><line x1="210" y1="220" x2="215" y2="228"/>
+              <line x1="240" y1="220" x2="240" y2="245"/><line x1="240" y1="220" x2="235" y2="228"/><line x1="240" y1="220" x2="245" y2="228"/>
+            </g>
+            <rect x="25" y="300" width="250" height="1" fill="#c9a84c" opacity=".3"/>
+            <rect x="25" y="360" width="250" height="1" fill="#d4812a" opacity=".3"/>
+          </g>
+
+          <!-- ornamento apicale terracotta -->
+          <circle cx="150" cy="17" r="10" stroke="#d4812a" stroke-width="1" fill="rgba(184,74,30,.12)" opacity=".7"/>
+          <circle cx="150" cy="17" r="4" fill="rgba(212,129,42,.3)" opacity=".8"/>
+        </svg>
+
+        <div class="iwan-content">
+          <span class="iwan-city">Persepoli</span>
+          <span class="iwan-city-fa">تخت جمشید · Takht-e Jamshīd</span>
+          <span class="iwan-desc">Il trono di Jamshid. I capitelli achemenidi sorreggono<br>seimila anni di civiltà iranica.</span>
+        </div>
+        <div class="iwan-label"><span>Persepoli</span></div>
+      </div>
+
+      <!-- ARCO 3 — Shiraz / Nasir-ol-Molk -->
+      <div class="iwan reveal-scale" style="transition-delay:.24s">
+        <svg class="iwan-svg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d6b6b" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#0a0c14" stop-opacity=".8"/>
+            </linearGradient>
+          </defs>
+          <path d="M30,420 L30,180 Q30,20 150,20 Q270,20 270,180 L270,420 Z" fill="url(#g3)"/>
+          <path d="M30,420 L30,180 Q30,20 150,20 Q270,20 270,180 L270,420" stroke="#1a9090" stroke-width="1.2" opacity=".6" fill="none"/>
+          <path d="M50,420 L50,185 Q50,45 150,45 Q250,45 250,185 L250,420" stroke="#1a9090" stroke-width=".6" opacity=".3" fill="none"/>
+          <path d="M38,420 L38,181 Q38,28 150,28 Q262,28 262,181 L262,420" stroke="#c9a84c" stroke-width=".5" opacity=".25" fill="none"/>
+
+          <!-- Vetrata a muqarnas — rosa geometrica (Nasir-ol-Molk) -->
+          <g transform="translate(150,115)" opacity=".65">
+            <!-- petali rosa stilizzati -->
+            <circle cx="0" cy="0" r="40" stroke="#1a9090" stroke-width=".6" fill="rgba(13,107,107,.06)"/>
+            <circle cx="0" cy="0" r="28" stroke="#1a9090" stroke-width=".5" fill="rgba(13,107,107,.04)"/>
+            <circle cx="0" cy="0" r="14" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.06)"/>
+            <!-- raggi rosa -->
+            <g stroke="#1a9090" stroke-width=".5" opacity=".6">
+              <line x1="0" y1="-40" x2="0" y2="-14"/>
+              <line x1="28.3" y1="-28.3" x2="9.9" y2="-9.9"/>
+              <line x1="40" y1="0" x2="14" y2="0"/>
+              <line x1="28.3" y1="28.3" x2="9.9" y2="9.9"/>
+              <line x1="0" y1="40" x2="0" y2="14"/>
+              <line x1="-28.3" y1="28.3" x2="-9.9" y2="9.9"/>
+              <line x1="-40" y1="0" x2="-14" y2="0"/>
+              <line x1="-28.3" y1="-28.3" x2="-9.9" y2="-9.9"/>
+            </g>
+            <!-- petali intermedi turchese -->
+            <g stroke="#c9a84c" stroke-width=".4" opacity=".4">
+              <line x1="0" y1="-28" x2="0" y2="-14"/>
+              <line x1="19.8" y1="-19.8" x2="9.9" y2="-9.9"/>
+              <line x1="28" y1="0" x2="14" y2="0"/>
+              <line x1="19.8" y1="19.8" x2="9.9" y2="9.9"/>
+              <line x1="0" y1="28" x2="0" y2="14"/>
+              <line x1="-19.8" y1="19.8" x2="-9.9" y2="9.9"/>
+              <line x1="-28" y1="0" x2="-14" y2="0"/>
+              <line x1="-19.8" y1="-19.8" x2="-9.9" y2="-9.9"/>
+            </g>
+            <!-- stella centrale -->
+            <polygon points="0,-10 2.8,-3 10,-3 4.8,1.5 6.2,8.5 0,5 -6.2,8.5 -4.8,1.5 -10,-3 -2.8,-3" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.1)"/>
+          </g>
+
+          <!-- fasce decorate turchese -->
+          <g opacity=".3">
+            <rect x="30" y="200" width="240" height="1.5" fill="#1a9090"/>
+            <rect x="30" y="240" width="240" height="1" fill="#1a9090" opacity=".5"/>
+            <rect x="30" y="280" width="240" height="1" fill="#c9a84c" opacity=".4"/>
+            <rect x="30" y="320" width="240" height="1" fill="#c9a84c" opacity=".3"/>
+            <rect x="30" y="360" width="240" height="1" fill="#1a9090" opacity=".4"/>
+          </g>
+
+          <rect x="30" y="180" width="20" height="240" fill="rgba(13,107,107,.15)" stroke="#1a9090" stroke-width=".5" opacity=".4"/>
+          <rect x="250" y="180" width="20" height="240" fill="rgba(13,107,107,.15)" stroke="#1a9090" stroke-width=".5" opacity=".4"/>
+
+          <circle cx="150" cy="22" r="8" stroke="#1a9090" stroke-width=".8" fill="rgba(13,107,107,.1)" opacity=".5"/>
+        </svg>
+
+        <div class="iwan-content">
+          <span class="iwan-city">Shiraz</span>
+          <span class="iwan-city-fa">شیراز · شهر گل و بلبل</span>
+          <span class="iwan-desc">La città dei poeti e delle rose. La Masjed-e Nasir-ol-Molk,<br>la «moschea rosa», dipinge luce arcobaleno sul pavimento.</span>
+        </div>
+        <div class="iwan-label"><span>Shiraz</span></div>
+      </div>
+
+    </div><!-- end arch-row -->
+
+    <!-- Basamento: citazione in persiano -->
+    <div style="text-align:center; padding:2.5rem 4rem 3rem; position:relative; z-index:2; border-top:1px solid rgba(201,168,76,.08);">
+      <span style="font-family:var(--font-display);font-size:1.3rem;font-style:italic;color:rgba(201,168,76,.3);letter-spacing:.08em;">
+        ایران، سرزمین هنر و زعفران
+      </span>
+      <span style="display:block;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,237,216,.2);margin-top:.5rem;">
+        Iran · terra d'arte e di zafferano
+      </span>
+    </div>
+  </section>
+
+  <div class="story-wrap" id="storia">
+    <div class="persian-tile"></div>
+    <div class="story">
+      <div class="story-visual reveal-left">
+        <div class="sv-main">
+          <div class="persian-tile-lapis"></div>
+          <div class="sv-arch">
+            <div class="sv-arch-outer"></div>
+            <div class="sv-arch-inner"></div>
+            <div class="sv-arch-center">
+              <svg viewBox="0 0 40 40" fill="none" style="width:40px;height:40px;" class="spin-slow">
+                <polygon points="20,2 23,13 34,8 27,17 38,20 27,23 34,32 23,27 20,38 17,27 6,32 13,23 2,20 13,17 6,8 17,13" stroke="#2d4fad" stroke-width=".8" fill="rgba(45,79,173,.08)" opacity=".7"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sv-teal-band"></div>
+        </div>
+        <div class="sv-accent">
+          <div class="persian-tile-teal"></div>
+          <div class="sv-accent-text">خراسان</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="story-label"><span class="label">Origine e tradizione</span></div>
+        <h2 class="story-title">Nati nel cuore del<br><em>Khorasan antico</em></h2>
+        <p class="story-body">Il Khorasan — l'antica "Terra dove sorge il sole" — coltiva lo zafferano da oltre tremila anni. In queste pianure ventose, dove l'estate è arsa e gli inverni rigidi, il <em>Crocus sativus</em> produce stimmi di una potenza aromatica irraggiungibile.</p>
+        <blockquote class="story-pull">«Ogni filamento è raccolto con le mani, all'alba, prima che il sole ne disperda i profumi.»</blockquote>
+        <p class="story-body">Oro Rosso nasce nel 2008 dall'amicizia tra un agronomo italiano e una famiglia di coltivatori di Qa'en. Un rapporto diretto, senza intermediari: dal campo alla tua cucina.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="products" id="prodotti">
+    <div class="persian-tile-teal"></div>
+    <div class="products-header reveal">
+      <span class="label">La selezione</span>
+      <h2 class="products-title">I nostri zafferani</h2>
+      <p class="products-sub">Tre livelli di purezza, una sola origine.</p>
+      <div class="divider" style="margin-top:1.5rem;">
+        <svg class="spin-slow" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="#c9a84c" opacity=".6"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+      </div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal-scale">
+        <div class="persian-tile"></div>
+        <div class="card-accent-bar terra"></div>
+        <div class="product-tier">Selezione · Sargol</div>
+        <div class="product-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 44C24 44 8 32 8 20C8 11.2 15.2 4 24 4C32.8 4 40 11.2 40 20C40 32 24 44 24 44Z" stroke="#b84a1e" stroke-width="1" fill="rgba(184,74,30,.08)"/><path d="M24 36C24 36 14 28 14 20C14 14.5 18.5 10 24 10C29.5 10 34 14.5 34 20C34 28 24 36 24 36Z" stroke="#d4812a" stroke-width=".8" fill="rgba(212,129,42,.1)"/><circle cx="24" cy="20" r="4" stroke="#c9a84c" stroke-width=".7" fill="rgba(201,168,76,.1)"/></svg></div>
+        <h3 class="product-name">Sargol</h3>
+        <div class="product-origin">Qa'en · Khorasan del Sud</div>
+        <p class="product-desc">Solo la sommità rossa dello stimma. Il massimo della colorazione, profumo intenso e floreale. Ideale per risotti e paelle.</p>
+        <div class="product-specs">
+          <div class="spec"><span class="spec-k">Colorante (ASTA)</span><span class="spec-v">&gt; 250</span></div>
+          <div class="spec"><span class="spec-k">Formato</span><span class="spec-v">1 g · 5 g · 10 g</span></div>
+          <div class="spec"><span class="spec-k">Cert.</span><span class="spec-v">ISO 3632 Cat. I</span></div>
+        </div>
+      </div>
+      <div class="product-card reveal-scale" style="transition-delay:.1s">
+        <div class="persian-tile"></div>
+        <div class="card-accent-bar saffron"></div>
+        <div class="product-tier">Eccellenza · Super Negin</div>
+        <div class="product-icon"><svg viewBox="0 0 48 48" fill="none"><polygon points="24,4 28,16 40,16 30,24 34,36 24,29 14,36 18,24 8,16 20,16" stroke="#c9a84c" stroke-width="1" fill="rgba(201,168,76,.08)"/><polygon points="24,10 27,19 36,19 29,24 32,33 24,28 16,33 19,24 12,19 21,19" stroke="#d4812a" stroke-width=".6" fill="none" opacity=".5"/><circle cx="24" cy="22" r="3" stroke="#c9a84c" stroke-width=".6" opacity=".6"/></svg></div>
+        <h3 class="product-name">Super Negin</h3>
+        <div class="product-origin">Torbat-e Heydarieh · Khorasan Razavi</div>
+        <p class="product-desc">La crème de la crème. Filamenti interi, taglio lungo, colore omogeneo rosso rubino. Aroma complesso, terroso e speziato.</p>
+        <div class="product-specs">
+          <div class="spec"><span class="spec-k">Colorante (ASTA)</span><span class="spec-v">&gt; 280</span></div>
+          <div class="spec"><span class="spec-k">Formato</span><span class="spec-v">1 g · 5 g · 25 g</span></div>
+          <div class="spec"><span class="spec-k">Cert.</span><span class="spec-v">ISO 3632 Cat. I+</span></div>
+        </div>
+      </div>
+      <div class="product-card reveal-scale" style="transition-delay:.2s">
+        <div class="persian-tile"></div>
+        <div class="card-accent-bar teal"></div>
+        <div class="product-tier">Professionale · HoReCa</div>
+        <div class="product-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="1" stroke="#1a9090" stroke-width="1" fill="rgba(26,144,144,.06)"/><rect x="14" y="16" width="20" height="16" rx="1" stroke="#0d6b6b" stroke-width=".8" fill="none"/><line x1="24" y1="10" x2="24" y2="38" stroke="#1a9090" stroke-width=".6" opacity=".4" stroke-dasharray="2,3"/><line x1="8" y1="24" x2="40" y2="24" stroke="#1a9090" stroke-width=".6" opacity=".4" stroke-dasharray="2,3"/></svg></div>
+        <h3 class="product-name">Fornitura HoReCa</h3>
+        <div class="product-origin">Khorasan — Selezione stagionale</div>
+        <p class="product-desc">Per ristoranti, pasticcerie e industria alimentare. Forniture da 50 g a 1 kg, consegna ricorrente, prezzo dedicato.</p>
+        <div class="product-specs">
+          <div class="spec"><span class="spec-k">Quantità minima</span><span class="spec-v">50 g</span></div>
+          <div class="spec"><span class="spec-k">Formato</span><span class="spec-v">Su richiesta</span></div>
+          <div class="spec"><span class="spec-k">Offerta</span><span class="spec-v">Preventivo dedicato</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quality-wrap" id="qualita">
+    <div class="persian-tile-lapis"></div>
+    <div class="quality">
+      <div class="quality-header">
+        <div class="reveal-left">
+          <span class="label" style="display:block;margin-bottom:1rem;">Il nostro metodo</span>
+          <h2 class="quality-title">Qualità che si<br><em>vede, sente</em><br>e racconta.</h2>
+        </div>
+        <p class="quality-intro reveal-right">Ogni lotto che importiamo è analizzato in laboratorio prima di raggiungere i nostri clienti. La norma ISO 3632 definisce tre parametri: colorante, aroma, sapore. Il nostro zafferano supera ogni soglia della categoria I — la più alta prevista.</p>
+      </div>
+      <div class="quality-steps reveal">
+        <div class="q-step"><div class="q-num">01</div><h3 class="q-title serif">Raccolta alba</h3><p class="q-desc">I fiori vengono colti prima del sorgere del sole, quando gli stimmi sono ancora chiusi e i profumi al massimo.</p><div class="q-line"></div></div>
+        <div class="q-step"><div class="q-num">02</div><h3 class="q-title serif">Separazione manuale</h3><p class="q-desc">Gli stimmi vengono separati petalo per petalo a mano, lo stesso giorno della raccolta. Zero contaminazione.</p><div class="q-line"></div></div>
+        <div class="q-step"><div class="q-num">03</div><h3 class="q-title serif">Essiccazione rapida</h3><p class="q-desc">Entro 48 ore dalla raccolta, essiccazione a bassa temperatura per preservare crocina, safranale e picrocrocina.</p><div class="q-line"></div></div>
+        <div class="q-step"><div class="q-num">04</div><h3 class="q-title serif">Analisi ISO 3632</h3><p class="q-desc">Ogni partita è testata in laboratorio accreditato. Il certificato accompagna ogni fornitura consegnata in Italia.</p><div class="q-line"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="testimonial">
+    <div class="persian-tile"></div>
+    <div class="test-deco">&ldquo;</div>
+    <div class="divider reveal">
+      <svg class="spin-slow" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="#c9a84c" opacity=".55"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+    </div>
+    <p class="test-text reveal">«Da quando uso lo zafferano Oro Rosso nel mio risotto, i clienti me lo chiedono ogni settimana. Il profumo apre il piatto in modo che non avevo mai ottenuto prima.»</p>
+    <div class="test-author reveal">Chef Marco Bellini</div>
+    <div class="test-role reveal">Ristorante Al Torchio · Milano · 1 stella Michelin</div>
+  </section>
+
+  <div class="contact-wrap" id="contatti">
+    <div class="persian-tile-lapis"></div>
+    <div class="contact">
+      <div class="reveal-left">
+        <span class="label">Contatti</span>
+        <h2 class="contact-title">Inizia con un<br><em>campione gratuito</em></h2>
+        <p class="contact-body">Siamo una micro-realtà e ci piace coltivare rapporti diretti. Scrivici per ricevere un campione gratuito, un preventivo HoReCa o per saperne di più sulla nostra filiera.</p>
+        <div class="contact-info">
+          <div class="info-row"><div class="info-icon">✉</div><span>info@ororosso.it</span></div>
+          <div class="info-row"><div class="info-icon">☎</div><span>+39 02 1234 5678</span></div>
+          <div class="info-row"><div class="info-icon">◎</div><span>Via della Spezieria 7 · Milano</span></div>
+          <div class="info-row"><div class="info-icon">◷</div><span>Lun–Ven · 9:00–18:00</span></div>
+        </div>
+      </div>
+      <form id="contact-form" class="contact-form reveal-right" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="f-name">Nome</label><input id="f-name" type="text" name="nome" placeholder="Mario Rossi" required /><span class="field-error">Campo obbligatorio</span></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" placeholder="mario@esempio.it" required /><span class="field-error">Email non valida</span></div>
+        </div>
+        <div class="field">
+          <label for="f-tipo">Sei un...</label>
+          <select id="f-tipo" name="tipo_cliente"><option value="">Seleziona...</option><option>Privato / appassionato di cucina</option><option>Ristorante / chef professionista</option><option>Pasticceria / panificio</option><option>Industria alimentare / rivendita</option><option>Altro</option></select>
+        </div>
+        <div class="field"><label for="f-msg">Come possiamo aiutarti?</label><textarea id="f-msg" name="messaggio" placeholder="Raccontaci le tue esigenze — campione, preventivo, fornitura..." required></textarea><span class="field-error">Campo obbligatorio</span></div>
+        <input type="text" name="_gotcha" style="display:none" />
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+          <button class="btn-submit" type="submit" id="submit-btn"><span class="btn-label">Invia richiesta</span><span class="btn-spinner"></span></button>
+          <p style="font-size:.72rem;color:var(--warm-mid);font-style:italic;">Rispondiamo entro 24 ore.</p>
+        </div>
+        <div class="form-success" id="form-success" role="alert">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#1a9090" stroke-width="1.2"/><path d="M5.5 10.5l3 3 6-6.5" stroke="#1a9090" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><strong>Messaggio inviato.</strong><p>Grazie per averci scritto. Ti risponderemo entro 24 ore.</p></div>
+        </div>
+        <div class="form-error-msg" id="form-error" role="alert">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#b84a1e" stroke-width="1.2"/><path d="M10 6v5M10 13.5v.5" stroke="#b84a1e" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <div><strong>Errore nell'invio.</strong><p>Riprova o scrivici a info@ororosso.it</p></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="persian-tile-lapis"></div>
+    <div style="position:relative;z-index:1;"><span class="footer-logo-main">Oro Rosso</span><span class="footer-logo-sub">Zafferano del Khorasan</span></div>
+    <div class="footer-center" style="position:relative;z-index:1;"><span class="footer-persian">من خاک خراسان</span><span class="footer-persian-sub">dalla terra del Khorasan</span></div>
+    <div class="footer-right" style="position:relative;z-index:1;"><ul class="footer-links"><li><a href="#">Privacy</a></li><li><a href="#">Cookie</a></li><li><a href="#contatti">Contatti</a></li></ul><div class="footer-copy">© 2024 Oro Rosso · P.IVA 12345678901</div></div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+    const container = document.getElementById('threads');
+    function spawnThread() {
+      const el = document.createElement('div');
+      el.className = 'filament';
+      const dur = 5 + Math.random() * 7;
+      const delay = Math.random() * 10;
+      el.style.cssText = `left:${Math.random()*100}%;height:${50+Math.random()*130}px;animation-duration:${dur}s;animation-delay:${delay}s;`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), (dur + delay) * 1000 + 600);
+    }
+    for (let i = 0; i < 20; i++) spawnThread();
+    setInterval(spawnThread, 700);
+
+    const allReveals = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const siblings = [...(e.target.parentElement?.children ?? [])];
+        setTimeout(() => e.target.classList.add('visible'), Math.min(siblings.indexOf(e.target) * 90, 450));
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    allReveals.forEach(el => io.observe(el));
+
+    const form = document.getElementById('contact-form');
+    const btn  = document.getElementById('submit-btn');
+    const ok   = document.getElementById('form-success');
+    const err  = document.getElementById('form-error');
+    function vf(f) { const p = f.closest('.field'); if (!p) return true; const v = f.checkValidity(); p.classList.toggle('invalid', !v); return v; }
+    form.querySelectorAll('input,textarea').forEach(f => {
+      f.addEventListener('blur', () => vf(f));
+      f.addEventListener('input', () => { if (f.closest('.field')?.classList.contains('invalid')) vf(f); });
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let valid = true;
+      form.querySelectorAll('[required]').forEach(f => { if (!vf(f)) valid = false; });
+      if (!valid) return;
+      btn.disabled = true; btn.classList.add('loading');
+      ok.classList.remove('visible'); err.classList.remove('visible');
+      try {
+        const res = await fetch(form.action, { method:'POST', body: new FormData(form), headers:{ Accept:'application/json' } });
+        if (res.ok) { form.reset(); form.querySelectorAll('.field.invalid').forEach(f => f.classList.remove('invalid')); ok.classList.add('visible'); ok.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+        else { err.classList.add('visible'); }
+      } catch { err.classList.add('visible'); }
+      finally { btn.disabled = false; btn.classList.remove('loading'); }
+    });
+  </script>
+</body>
+</html>
